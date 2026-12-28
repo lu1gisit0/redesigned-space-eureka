@@ -1,0 +1,46 @@
+{
+  "name": "Curso Las Heras · Mi primera app",
+  // Imagen liviana de Node.js (la universal no lograba conectar)
+  "image": "mcr.microsoft.com/devcontainers/javascript-node:22",
+  "hostRequirements": { "cpus": 2 },
+
+  // Se ejecuta una sola vez, cuando se crea el Codespace: deja configurada la IA del curso (Continue)
+  "postCreateCommand": "mkdir -p ~/.continue && cp .devcontainer/continue-config.yaml ~/.continue/config.yaml",
+
+  // Cada vez que se abre: levanta la vista previa de la app en el puerto 8080
+  "postAttachCommand": "nohup npx --yes http-server -p 8080 -c-1 --silent > /tmp/vista.log 2>&1 &",
+
+  "forwardPorts": [8080],
+  "portsAttributes": {
+    "8080": { "label": "Mi app", "onAutoForward": "openPreview" }
+  },
+
+  "customizations": {
+    "codespaces": { "openFiles": ["README.md", "index.html"] },
+    "vscode": {
+      "extensions": [
+        "MS-CEINTL.vscode-language-pack-es",
+        "Continue.continue"
+      ],
+      "settings": {
+        // Ocultar Copilot y el chat de IA de VS Code: en el curso usamos Continue con Claude
+        "chat.disableAIFeatures": true,
+        "github.copilot.enable": { "*": false },
+        "github.copilot.chat.enabled": false,
+
+        // Continue: sin telemetría y sin sugerencias automáticas mientras escriben
+        "continue.telemetryEnabled": false,
+        "continue.enableTabAutocomplete": false,
+
+        "editor.fontSize": 16,
+        "terminal.integrated.fontSize": 15,
+        "editor.wordWrap": "on",
+        "editor.minimap.enabled": false,
+        "files.autoSave": "afterDelay",
+        "workbench.startupEditor": "none",
+        "git.enableSmartCommit": true,
+        "git.confirmSync": false
+      }
+    }
+  }
+}

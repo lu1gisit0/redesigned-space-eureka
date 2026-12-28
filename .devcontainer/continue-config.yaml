@@ -1,0 +1,19 @@
+# Configuración de la IA del curso (Continue). Se copia a ~/.continue/config.yaml al crear el Codespace.
+name: Curso Las Heras
+version: 1.0.0
+schema: v1
+models:
+  - name: Claude Haiku (curso)
+    provider: anthropic
+    model: claude-haiku-5-5
+    apiBase: https://curso-ia-lasheras.facundo-b-mendez.workers.dev/v1/
+    apiKey: curso-0Bxtcdq9Zf-YZrCeOg_2Td94
+    roles:
+      - chat
+      - edit
+      - apply
+    capabilities:
+      - tool_use
+    defaultCompletionOptions:
+      maxTokens: 8000
+      reasoning: false

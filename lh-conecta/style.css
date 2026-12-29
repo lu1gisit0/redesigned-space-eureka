@@ -1,0 +1,439 @@
+/* ===== Colores del manual de LH CONECTA: cambialos acá y cambian en toda la página ===== */
+:root {
+  --verde-principal: #78bc58;   /* botones y detalles */
+  --verde-claro: #a5df79;      /* fondos y detalles suaves */
+  --verde-oscuro: #28623c;     /* textos, portada y contraste */
+  --verde-crema: #eaf5e3;      /* fondo de tarjetas */
+  --blanco: #ffffff;
+}
+
+/* Hace que el atributo hidden siempre oculte el elemento */
+[hidden] {
+  display: none !important;
+}
+
+/* Estilo general de la página */
+body {
+  margin: 0;
+  font-family: "Nunito Sans", Arial, sans-serif;
+  background: var(--verde-crema);
+  color: var(--verde-oscuro);
+}
+
+/* Portada */
+.portada {
+  background: var(--verde-oscuro);
+  color: var(--blanco);
+  text-align: center;
+  padding: 40px 20px;
+}
+.portada h1 {
+  margin: 8px 0;
+  font-family: "Montserrat", Arial, sans-serif;
+  font-size: 32px;
+}
+.emoji-grande {
+  font-size: 56px;
+}
+
+/* Zona central: se centra y ocupa todo el ancho disponible en el celular */
+main {
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+/* Aviso de simulación: color de advertencia para que se note */
+.aviso-simulacion {
+  background: #fef3c7;
+  color: #92400e;
+  border-radius: 12px;
+  padding: 12px 16px;
+  margin-bottom: 16px;
+  font-size: 14px;
+}
+
+/* Tarjeta blanca para cada sección */
+.tarjeta {
+  background: var(--blanco);
+  border-radius: 16px;
+  padding: 20px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  margin-bottom: 16px;
+}
+.tarjeta h2 {
+  font-family: "Montserrat", Arial, sans-serif;
+  margin-top: 0;
+}
+
+.boton-publicacion {
+  background: var(--blanco);
+  border: 2px solid var(--verde-claro);
+  color: inherit;
+  cursor: pointer;
+  transition: all 0.2s;
+  text-align: left;
+  font-family: inherit;
+}
+
+.boton-publicacion:hover {
+  border-color: var(--verde-principal);
+  box-shadow: 0 4px 12px rgba(120, 188, 88, 0.2);
+  transform: translateY(-2px);
+}
+
+/* Campos del formulario */
+label {
+  display: block;
+  margin: 12px 0 4px;
+  font-weight: bold;
+}
+input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px;
+  font-size: 16px;
+  border: 2px solid var(--verde-claro);
+  border-radius: 10px;
+}
+input:focus {
+  outline: none;
+  border-color: var(--verde-principal);
+}
+
+/* Botones */
+.botones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 18px;
+}
+.boton {
+  flex: 1;
+  padding: 12px 16px;
+  font-size: 16px;
+  font-weight: bold;
+  border: none;
+  border-radius: 999px;
+  cursor: pointer;
+  background: var(--verde-oscuro);
+  color: var(--blanco);
+}
+.boton:hover {
+  background: #1f4a2d;
+}
+.boton-secundario {
+  background: var(--verde-claro);
+  color: var(--verde-oscuro);
+}
+.boton-secundario:hover {
+  background: var(--verde-principal);
+}
+
+/* Mensajes de error (rojo) o éxito (verde) */
+.mensaje {
+  min-height: 1.2em;
+  margin: 12px 0 0;
+  font-weight: bold;
+}
+.mensaje.error {
+  color: #b91c1c;
+}
+.mensaje.exito {
+  color: var(--verde-principal);
+}
+
+/* Barra de búsqueda: el campo ocupa todo el espacio y el botón queda al lado */
+.buscador {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+}
+.buscador input {
+  width: auto;
+  flex: 1;
+}
+.buscador .boton {
+  flex: 0 0 auto;
+}
+
+/* Menú de secciones: dos columnas en el celular, se acomoda solo */
+.menu-secciones {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+  gap: 10px;
+}
+.boton-seccion {
+  padding: 14px 8px;
+  font-size: 15px;
+  font-weight: bold;
+  border: none;
+  border-radius: 14px;
+  cursor: pointer;
+  background: var(--verde-claro);
+  color: var(--verde-oscuro);
+}
+.boton-seccion:hover {
+  background: var(--verde-principal);
+}
+
+/* Tarjetas de publicaciones dentro de los resultados */
+.publicacion {
+  margin: 12px 0;
+  box-shadow: none;
+  border: 1px solid var(--verde-claro);
+}
+.publicacion h3 {
+  margin: 8px 0 4px;
+}
+.publicacion p {
+  margin: 0;
+}
+
+/* Etiqueta con la categoría de cada publicación */
+.etiqueta {
+  display: inline-block;
+  background: var(--verde-crema);
+  color: var(--verde-oscuro);
+  font-size: 12px;
+  font-weight: bold;
+  padding: 3px 10px;
+  border-radius: 999px;
+}
+
+/* Botón para entrar al foro: un poco de aire arriba */
+.boton-foro {
+  display: block;
+  width: 100%;
+  margin: 20px 0 8px;
+}
+
+/* Select para el tipo de contenido */
+select {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px;
+  font-size: 16px;
+  border: 2px solid var(--verde-claro);
+  border-radius: 10px;
+}
+select:focus {
+  outline: none;
+  border-color: var(--verde-principal);
+}
+
+/* Área de texto del foro */
+textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px;
+  font-size: 16px;
+  font-family: inherit;
+  border: 2px solid var(--verde-claro);
+  border-radius: 10px;
+  resize: vertical;
+}
+textarea:focus {
+  outline: none;
+  border-color: var(--verde-principal);
+}
+
+/* Cada mensaje del foro */
+.mensaje-foro {
+  margin: 12px 0;
+  box-shadow: none;
+  border: 1px solid var(--verde-claro);
+}
+
+/* Encabezado del mensaje: tipo, autor y fecha */
+.encabezado-mensaje {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 8px;
+  font-size: 14px;
+  color: #6b7280;
+}
+
+/* Badge del tipo de contenido */
+.tipo-contenido {
+  display: inline-block;
+  background: var(--verde-crema);
+  color: var(--verde-oscuro);
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-weight: bold;
+  font-size: 13px;
+}
+
+.mensaje-foro strong {
+  color: var(--verde-oscuro);
+}
+
+.mensaje-foro .fecha {
+  font-size: 12px;
+  color: #9ca3af;
+}
+
+.mensaje-foro p {
+  margin: 8px 0 0;
+  white-space: pre-wrap;
+}
+
+/* Botones de interacción: likes, comentarios, compartir */
+.interacciones-mensaje {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+  padding-top: 8px;
+  border-top: 1px solid var(--verde-crema);
+}
+
+.boton-interaccion {
+  flex: 0 1 auto;
+  padding: 6px 12px;
+  font-size: 13px;
+  background: transparent;
+  color: var(--verde-oscuro);
+  border: 1px solid var(--verde-claro);
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.boton-interaccion:hover {
+  background: var(--verde-crema);
+}
+
+.boton-interaccion.activo {
+  background: #fce7f3;
+  color: #be185d;
+  border-color: #fbbbf9;
+}
+
+/* Archivo compartido (imagen, video, audio o documento) */
+.archivo-mensaje {
+  margin: 12px 0;
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--verde-crema);
+}
+
+.archivo-mensaje img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 400px;
+  object-fit: cover;
+}
+
+.archivo-mensaje video,
+.archivo-mensaje audio {
+  display: block;
+  width: 100%;
+}
+
+.boton-descargar {
+  display: block;
+  padding: 12px;
+  text-align: center;
+  background: var(--verde-principal);
+  color: white;
+  text-decoration: none;
+  font-weight: bold;
+  border-radius: 10px;
+}
+
+.boton-descargar:hover {
+  background: var(--verde-oscuro);
+}
+
+/* Texto pequeño de ayuda */
+small {
+  display: block;
+  font-size: 12px;
+  color: #6b7280;
+  margin-top: 4px;
+}
+
+/* Archivo adjunto */
+.archivo-adjunto {
+  display: block;
+  padding: 10px 12px;
+  background: var(--verde-crema);
+  color: var(--verde-oscuro);
+  text-decoration: none;
+  border-radius: 10px;
+  margin: 8px 0;
+  font-weight: bold;
+  border-left: 4px solid var(--verde-principal);
+  transition: all 0.2s;
+}
+
+.archivo-adjunto:hover {
+  background: var(--verde-claro);
+  transform: translateX(4px);
+}
+
+/* Logo en la portada */
+.logo-portada {
+  display: block;
+  width: 80px;
+  height: 80px;
+  margin: 0 auto 16px;
+  object-fit: contain;
+}
+
+/* Imagen grande en el detalle de noticia */
+.imagen-detalle {
+  font-size: 120px;
+  text-align: center;
+  margin: 20px 0;
+  line-height: 1;
+}
+
+/* CAPTCHA simulado */
+#respuesta-captcha {
+  margin-top: 8px;
+}
+
+#respuesta-captcha::placeholder {
+  color: #9ca3af;
+}
+
+.avatar-grande {
+  font-size: 80px;
+  text-align: center;
+  margin: 20px 0;
+  line-height: 1;
+}
+
+.selector-emojis {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  margin: 10px 0;
+}
+
+.emoji-btn {
+  font-size: 32px;
+  padding: 10px;
+  border: 2px solid var(--verde-claro);
+  border-radius: 10px;
+  background: var(--blanco);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.emoji-btn:hover {
+  border-color: var(--verde-principal);
+  transform: scale(1.1);
+}
+
+/* Pie de página */
+footer {
+  text-align: center;
+  padding: 30px;
+  font-size: 14px;
+  color: #4b6b55;
+}

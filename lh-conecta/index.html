@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <!-- Esta línea hace que la página se vea bien en el celular -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LH CONECTA</title>
+  <!-- Tipografías del manual: Montserrat (títulos) y Nunito Sans (textos) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700&family=Nunito+Sans:wght@400;700&display=swap" rel="stylesheet">
+  <!-- Conectamos el archivo de estilos (el aspecto) -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- PORTADA: nombre y eslogan de la app -->
+  <header class="portada">
+    <img src="img/logo.png" alt="Logo LH CONECTA" class="logo-portada">
+    <h1>LH CONECTA</h1>
+    <p>Tu ciudad, siempre cerca.</p>
+  </header>
+
+  <main>
+    <!-- ACCESO A LA COMUNIDAD: formulario para crear cuenta o entrar -->
+    <section id="seccion-acceso" class="tarjeta">
+      <h2>Comunidad</h2>
+      <p>Creá tu cuenta o entrá para participar.</p>
+
+      <form id="formulario-acceso">
+        <label for="campo-usuario">Usuario</label>
+        <input id="campo-usuario" type="text" autocomplete="username">
+
+        <label for="campo-contrasena">Contraseña</label>
+        <input id="campo-contrasena" type="password" autocomplete="current-password">
+
+        <label for="respuesta-captcha">Cuanto es <span id="num1">0</span> + <span id="num2">0</span>?</label>
+        <input id="respuesta-captcha" type="number" placeholder="Resultado">
+
+        <div class="botones">
+          <button type="submit" class="boton">Entrar</button>
+          <button type="button" id="boton-crear" class="boton boton-secundario">Crear cuenta</button>
+        </div>
+      </form>
+
+      <!-- Acá aparecen los mensajes de error o de éxito -->
+      <p id="mensaje" class="mensaje" role="status"></p>
+    </section>
+
+    <!-- INICIO: se muestra cuando la persona ya inició sesión -->
+    <section id="seccion-bienvenida" class="tarjeta" hidden>
+      <h2>¡Hola, <span id="nombre-usuario"></span>!</h2>
+      <p>¿Qué estás buscando?</p>
+
+      <!-- BARRA DE BÚSQUEDA: el usuario escribe y ve las publicaciones relacionadas -->
+      <form id="formulario-buscar" class="buscador">
+        <input id="campo-buscar" type="search" placeholder="Buscar información...">
+        <button type="submit" class="boton">Buscar</button>
+      </form>
+
+      <!-- MENÚ DE SECCIONES: cada botón filtra por su categoría -->
+      <h3>Explorá LH CONECTA</h3>
+      <div class="menu-secciones">
+        <button type="button" class="boton-seccion" data-categoria="Noticias">📰 Noticias</button>
+        <button type="button" class="boton-seccion" data-categoria="Eventos">🎉 Eventos</button>
+        <button type="button" class="boton-seccion" data-categoria="Trámites">📄 Trámites</button>
+        <button type="button" class="boton-seccion" data-categoria="Transporte">🚌 Transporte</button>
+        <button type="button" class="boton-seccion" data-categoria="Servicios">🏥 Servicios</button>
+        <button type="button" class="boton-seccion" data-categoria="Alertas">⚠️ Alertas</button>
+      </div>
+
+      <!-- BOTÓN AL FORO: abre la sección de la comunidad -->
+      <button type="button" id="boton-foro" class="boton boton-foro">💬 Ir al foro de la comunidad</button>
+
+      <!-- BOTÓN AL PERFIL: abre el perfil del usuario -->
+      <button type="button" id="boton-perfil" class="boton boton-foro">👤 Mi Perfil</button>
+
+      <!-- RESULTADOS: acá JavaScript pone las publicaciones -->
+      <h3 id="titulo-resultados">Novedades</h3>
+      <div id="resultados"></div>
+
+      <button type="button" id="boton-salir" class="boton boton-secundario">Cerrar sesión</button>
+    </section>
+
+    <!-- FORO: los vecinos escriben y leen mensajes. Empieza oculto -->
+    <section id="seccion-foro" class="tarjeta" hidden>
+      <h2>Foro de la comunidad</h2>
+      <p>Escribí algo para tus vecinos. Máximo 280 letras.</p>
+
+      <form id="formulario-foro">
+        <label for="campo-tipo">Tipo de contenido</label>
+        <select id="campo-tipo">
+          <option value="Texto">📝 Texto</option>
+          <option value="Imagen">📸 Imagen</option>
+          <option value="Video">🎥 Video</option>
+          <option value="Audio">🎵 Audio</option>
+          <option value="Documento">📄 Documento</option>
+        </select>
+
+        <label for="campo-mensaje">Tu contenido</label>
+        <textarea id="campo-mensaje" rows="3" maxlength="280" placeholder="¿Qué querés contarle a tu barrio?"></textarea>
+
+        <label for="campo-archivo">Subir archivo (opcional)</label>
+        <input id="campo-archivo" type="file" accept="image/*,video/*,audio/*,.pdf,.doc,.docx,.txt">
+        <small>Máximo 5 MB. Acepta imágenes, videos, audios y documentos.</small>
+
+        <button type="submit" class="boton">Publicar</button>
+      </form>
+
+      <!-- Acá aparecen los mensajes de error o de éxito del foro -->
+      <p id="estado-foro" class="mensaje" role="status"></p>
+
+      <h3>Mensajes recientes</h3>
+      <div id="lista-foro"></div>
+
+      <button type="button" id="boton-volver" class="boton boton-secundario">Volver al inicio</button>
+    </section>
+
+    <!-- MI PERFIL: informacion y edicion del usuario -->
+    <section id="seccion-perfil" class="tarjeta" hidden>
+      <button type="button" id="boton-volver-perfil" class="boton boton-secundario">Volver</button>
+      <h2>Mi Perfil</h2>
+
+      <div id="vista-perfil">
+        <div class="avatar-grande" id="avatar-perfil"></div>
+        <p id="nombre-perfil"></p>
+        <p id="bio-perfil"></p>
+        <button type="button" id="boton-editar-perfil" class="boton">Editar Perfil</button>
+      </div>
+
+      <form id="formulario-perfil" hidden>
+        <label for="campo-nombre-perfil">Nombre completo</label>
+        <input id="campo-nombre-perfil" type="text" placeholder="Tu nombre">
+
+        <label for="campo-bio-perfil">Bio (lo que quieras que sepan de ti)</label>
+        <textarea id="campo-bio-perfil" rows="3" maxlength="150" placeholder="Cuentale sobre ti"></textarea>
+
+        <label>Elige un emoji para tu avatar</label>
+        <div class="selector-emojis">
+          <button type="button" class="emoji-btn">👨</button>
+          <button type="button" class="emoji-btn">👩</button>
+          <button type="button" class="emoji-btn">👶</button>
+          <button type="button" class="emoji-btn">👴</button>
+          <button type="button" class="emoji-btn">👵</button>
+          <button type="button" class="emoji-btn">🧔</button>
+        </div>
+        <input id="campo-avatar-perfil" type="hidden">
+
+        <div class="botones">
+          <button type="submit" class="boton">Guardar</button>
+          <button type="button" id="boton-cancelar-perfil" class="boton boton-secundario">Cancelar</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- DETALLE DE NOTICIA: se abre cuando el usuario hace click en una publicacion -->
+    <section id="seccion-detalle" class="tarjeta" hidden>
+      <button type="button" id="boton-volver-detalle" class="boton boton-secundario">← Volver</button>
+      <h2 id="titulo-detalle"></h2>
+      <p id="categoria-detalle" class="etiqueta"></p>
+      <p id="texto-detalle"></p>
+      <div id="archivos-detalle"></div>
+    </section>
+  </main>
+
+  <footer>
+    Hecho en el curso de programación de Las Heras · 2026
+  </footer>
+
+  <!-- Conectamos el archivo de comportamiento (lo que hace la app) -->
+  <script src="app.js"></script>
+</body>
+</html>
